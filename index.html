@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5K Running Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f0e;
+    --surface: #141816;
+    --card: #1a1e1b;
+    --border: #252c26;
+    --accent: #b8f55a;
+    --accent-dim: #7aad2a;
+    --accent-glow: rgba(184,245,90,0.12);
+    --text: #e8ede9;
+    --muted: #6b7a6c;
+    --warm: #f5c842;
+    --danger: #f5705a;
+    --phase1: #b8f55a;
+    --phase2: #f5c842;
+    --phase3: #5af5b8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; position: relative; z-index: 1; }
+
+  /* HERO */
+  header {
+    margin-bottom: 56px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 40px;
+  }
+
+  .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 12vw, 108px);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  h1 span {
+    color: var(--accent);
+    display: block;
+  }
+
+  .tagline {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 460px;
+    margin-bottom: 28px;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-lbl {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* OVERVIEW BAR */
+  .overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-bottom: 56px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  .overview-item {
+    background: var(--surface);
+    padding: 20px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .overview-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .overview-item.p1::after { background: var(--phase1); }
+  .overview-item.p2::after { background: var(--phase2); }
+  .overview-item.p3::after { background: var(--phase3); }
+
+  .overview-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .p1 .overview-num { color: var(--phase1); }
+  .p2 .overview-num { color: var(--phase2); }
+  .p3 .overview-num { color: var(--phase3); }
+
+  .overview-title {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .overview-sub {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* PHASES */
+  .phase {
+    margin-bottom: 48px;
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .phase-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    line-height: 1;
+  }
+
+  .p1 .phase-num { color: var(--phase1); }
+  .p2 .phase-num { color: var(--phase2); }
+  .p3 .phase-num { color: var(--phase3); }
+
+  .phase-info { flex: 1; }
+
+  .phase-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    line-height: 1;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .phase-desc {
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 460px;
+  }
+
+  /* WEEK GRID */
+  .weeks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+  }
+
+  .week-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+
+  .week-card:hover {
+    border-color: var(--accent-dim);
+    transform: translateY(-2px);
+  }
+
+  .week-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .phase-1 .week-card::before { background: var(--phase1); }
+  .phase-2 .week-card::before { background: var(--phase2); }
+  .phase-3 .week-card::before { background: var(--phase3); }
+
+  .week-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .week-interval {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .phase-1 .week-interval { color: var(--phase1); }
+  .phase-2 .week-interval { color: var(--phase2); }
+  .phase-3 .week-interval { color: var(--phase3); }
+
+  .week-sessions {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .session {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 5px 4px;
+    transition: background 0.15s;
+  }
+
+  .session:last-child { border-bottom: none; }
+
+  .session-type {
+    font-weight: 500;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .day-run {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--text);
+  }
+
+  .session.done .day-run {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  .session-detail {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-top: 10px;
+  }
+
+  .badge-easy { background: rgba(184,245,90,0.1); color: var(--phase1); border: 1px solid rgba(184,245,90,0.2); }
+  .badge-mod { background: rgba(245,200,66,0.1); color: var(--phase2); border: 1px solid rgba(245,200,66,0.2); }
+  .badge-hard { background: rgba(90,245,184,0.1); color: var(--phase3); border: 1px solid rgba(90,245,184,0.2); }
+  .badge-rest { background: rgba(107,122,108,0.1); color: var(--muted); border: 1px solid rgba(107,122,108,0.2); }
+
+  /* TIPS */
+  .tips-section {
+    margin-top: 56px;
+    border-top: 1px solid var(--border);
+    padding-top: 40px;
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .tip-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+
+  .tip-icon {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+
+  .tip-title {
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    color: var(--accent);
+  }
+
+  .tip-body {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* PROGRESS VISUAL */
+  .progress-bar-wrap {
+    margin: 40px 0 0;
+  }
+
+  .progress-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .progress-track {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.6s ease;
+  }
+
+  .prog-seg { height: 100%; }
+  .prog-seg.s1 { background: var(--phase1); width: 33.3%; }
+  .prog-seg.s2 { background: var(--phase2); width: 33.3%; }
+  .prog-seg.s3 { background: var(--phase3); width: 33.3%; }
+
+  .prog-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  /* CHECKBOXES */
+  .session {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 5px 4px;
+    transition: background 0.15s;
+  }
+
+  .session:hover { background: rgba(255,255,255,0.03); }
+
+  .session-check {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, border-color 0.15s;
+    margin-right: 8px;
+  }
+
+  .session-check svg {
+    display: none;
+    width: 10px;
+    height: 10px;
+  }
+
+  .session.done .session-check {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .session.done .session-check svg { display: block; }
+
+
+  .session.done .session-detail {
+    opacity: 0.4;
+  }
+
+  /* WEEK COMPLETE GLOW */
+  .week-card.all-done {
+    border-color: var(--accent-dim);
+    box-shadow: 0 0 0 1px var(--accent-dim), inset 0 0 20px rgba(184,245,90,0.04);
+  }
+
+  .week-card.all-done .week-label::after {
+    content: ' ✓';
+    color: var(--accent);
+  }
+
+  /* PROGRESS COUNTER */
+  .progress-counter {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .progress-counter span {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  @media (max-width: 560px) {
+    .overview { grid-template-columns: 1fr; }
+    .stats-row { gap: 20px; }
+    h1 { font-size: 56px; }
+    .phase-num { font-size: 52px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header>
+    <div class="label">// 12-week training plan</div>
+    <h1>ROAD TO<span>5K</span></h1>
+    <p class="tagline">From run/walk intervals to your first continuous 5km — built around your current 40-minute base.</p>
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-val">12</span>
+        <span class="stat-lbl">Weeks</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val">3–4</span>
+        <span class="stat-lbl">Runs / Week</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val">5K</span>
+        <span class="stat-lbl">Goal</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val">0</span>
+        <span class="stat-lbl">Walk breaks at finish</span>
+      </div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-title">Plan progression</div>
+      <div class="progress-track">
+        <div class="prog-seg s1"></div>
+        <div class="prog-seg s2"></div>
+        <div class="prog-seg s3"></div>
+      </div>
+      <div class="prog-labels">
+        <span>Phase 1 — Consolidate</span>
+        <span>Phase 2 — Extend</span>
+        <span>Phase 3 — Continuous</span>
+      </div>
+      <div class="progress-counter">Sessions completed: <span id="done-count">0</span> / <span id="total-count">0</span></div>
+    </div>
+  </header>
+
+  <!-- OVERVIEW -->
+  <div class="overview">
+    <div class="overview-item p1">
+      <div class="overview-num">1–4</div>
+      <div class="overview-title">Consolidate</div>
+      <div class="overview-sub">Weeks 1–4 · Solidify 5 min run intervals</div>
+    </div>
+    <div class="overview-item p2">
+      <div class="overview-num">5–8</div>
+      <div class="overview-title">Extend</div>
+      <div class="overview-sub">Weeks 5–8 · Push to 10–15 min blocks</div>
+    </div>
+    <div class="overview-item p3">
+      <div class="overview-num">9–12</div>
+      <div class="overview-title">Continuous</div>
+      <div class="overview-sub">Weeks 9–12 · 20 min → full 5K no stop</div>
+    </div>
+  </div>
+
+
+  <!-- PHASE 1 -->
+  <div class="phase phase-1">
+    <div class="phase-header p1">
+      <div class="phase-num">01</div>
+      <div class="phase-info">
+        <div class="phase-title">Consolidate the Base</div>
+        <div class="phase-desc">You're doing 3–5 min run intervals. This phase locks those in and gently nudges them upward. Keep the effort conversational — you should be able to speak in short sentences.</div>
+      </div>
+    </div>
+
+    <div class="weeks">
+
+      <div class="week-card">
+        <div class="week-label">Week 01</div>
+        <div class="week-interval">5 on · 1 off</div>
+        <div class="week-sessions">
+          <div class="session"><span class="session-type">Sun <span class="day-run">Run A</span></span><span class="session-detail">5×(5 min run / 1 min walk)<br>~30 min total</span></div>
+          <div class="session"><span class="session-type">Tue <span class="day-run">Run B</span></span><span class="session-detail">4×(5 min run / 1 min walk)<br>~24 min total</span></div>
+          <div class="session"><span class="session-type">Thu <span class="day-run">Run C</span></span><span class="session-detail">5×(5 min run / 1 min walk)<br>~30 min total</span></div>
+          <div class="session"><span class="session-type">Sat <span class="day-run">Run D</span></span><span class="session-detail">5×(2 min run / 1 min walk)<br>~15 min · very easy</span></div>
+        </div>
+        <span class="badge badge-easy">Easy effort</span>
+      </div>
+
+      <div class="week-card">
+        <div class="week-label">Week 02</div>
+        <div class="week-interval">6 on · 1 off</div>
+        <div class="week-sessions">
+          <div class="session"><span class="session-type">Sun <span class="day-run">Run A</span></span><span class="session-detail">5×(6 min run / 1 min walk)<br>~35 min total</span></div>
+          <div class="session"><span class="session-type">Tue <span class="day-run">Run B</span></span><span class="session-detail">4×(6 min run / 1 min walk)<br>~28 min total</span></div>
+          <div class="session"><span class="session-type">Thu <span class="day-run">Run C</span></span><span class="session-detail">5×(6 min run / 1 min walk)<br>~35 min total</span></div>
+          <div class="session"><span class="session-type">Sat <span class="day-run">Run D</span></span><span class="session-detail">5×(2 min run / 1 min walk)<br>~15 min · very easy</span></div>
+        </div>
+        <span class="badge badge-easy">Easy effort</span>
+      </div>
+
+      <div class="week-card">
+        <div class="week-label">Week 03</div>
+        <div class="week-interval">7 on · 1 off</div>
+        <div class="week-sessions">
+          <div class="session"><span class="session-type">Sun <span class="day-run">Run A</span></span><span class="session-detail">4×(7 min run / 1 min walk)<br>~32 min total</span></div>
+          <div class="session"><span class="session-type">Tue <span class="day-run">Run B</span></span><span class="session-detail">4×(7 min run / 1 min walk)<br>~32 min total</span></div>
+          <div class="session"><span class="session-type">Thu <span class="day-run">Run C</span></span><span class="session-detail">3×(8 min run / 1 min walk)<br>~27 min total</span></div>
+          <div class="session"><span class="session-type">Sat <span class="day-run">Run D</span></span><span class="session-detail">5×(2 min run / 1 min walk)<br>~15 min · very easy</span></div>
+        </div>
+        <span class="badge badge-easy">Easy effort</span>
+      </div>
+
+      <div class="week-card">
+        <div class="week-label">Week 04 · Recovery</div>
+        <div class="week-interval">5 on · 1 off</div>
+        <div class="week-sessions">
+          <div class="session"><span class="session-type">Mon <span class="day-run">Run A</span></span><span class="session-detail">4×(5 min run / 1 min walk)<br>~24 min total</span></div>
+          <div class="session"><span class="session-type">Wed <span class="day-run">Run B</span></span><span class="session-detail">4×(5 min run / 1 min walk)<br>~24 min total</span></div>
+          <div class="session"><span class="session-type">Fri <span class="day-run">Run C</span></span><span class="session-detail">5×(2 min run / 1 min walk)<br>~15 min · very easy</span></div>
+        </div>
+        <span class="badge badge-rest">Recovery week · ↓ volume</span>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- PHASE 2 -->
+  <div class="phase phase-2">
+    <div class="phase-header p2">
+      <div class="phase-num">02</div>
+      <div class="phase-info">
+        <div class="phase-title">Extend the Blocks</div>
+        <div class="phase-desc">Intervals grow to 10–15 minutes. Walk breaks shrink. One run per week starts to feel continuous. This is where the real adaptation happens — don't rush the pace.</div>
+      </div>
+    </div>
+
+    <div class="weeks">
+
+      <div class="week-card">
+        <div class="week-label">Week 05</div>
+        <div class="week-interval">8 on · 1 off</div>
+        <div class="week-sessions">
+          <div class="session"><span class="session-type">Sun <span class="day-run">Run A</span></span><span class="session-detail">4×(8 min run / 1 min walk)<br>~36 min total</span></div>
+          <div class="session"><span class="session-type">Tue <span class="day-run">Run B</span></span><span class="session-detail">3×(8 min run / 1 min walk)<br>~27 min total</span></div>
+          <div class="session"><span class="session-type">Thu <span class="day-run">Run C</span></span><span class="session-detail">20 min easy continuous<br>no walk breaks!</span></div>
+          <div class="session"><span class="session-type">Sat <span class="day-run">Run D</span></span><span class="session-detail">6×(2 min run / 1 min walk)<br>~18 min · very easy</span></div>
+        </div>
+        <span class="badge badge-mod">Moderate effort</span>
+      </div>
+
+      <div class="week-card">
+        <div class="week-label">Week 06</div>
+        <div class="week-interval">10 on · 1 off</div>
+        <div class="week-sessions">
+          <div class="session"><span class="session-type">Sun <span class="day-run">Run A</span></span><span class="session-detail">3×(10 min run / 1 min walk)<br>~33 min total</span></div>
+          <div class="session"><span class="session-type">Tue <span class="day-run">Run B</span></span><span class="session-detail">3×(9 min run / 1 min walk)<br>~30 min total</span></div>
+          <div class="session"><span class="session-type">Thu <span class="day-run">Run C</span></span><span class="session-detail">22 min easy continuous</span></div>
+          <div class="session"><span class="session-type">Sat <span class="day-run">Run D</span></span><span class="session-detail">6×(2 min run / 1 min walk)<br>~18 min · very easy</span></div>
+        </div>
+        <span class="badge badge-mod">Moderate effort</span>
+      </div>
+
+      <div class="week-card">
+        <div class="week-label">Week 07</div>
+        <div class="week-interval">12 on · 1 off</div>
+        <div class="week-sessions">
+          <div class="session"><span class="session-type">Sun <span class="day-run">Run A</span></span><span class="session-detail">3×(12 min run / 1 min walk)<br>~39 min total</span></div>
+          <div class="session"><span class="session-type">Tue <span class="day-run">Run B</span></span><span class="session-detail">2×(12 min run / 1 min walk)<br>~26 min total</span></div>
+          <div class="session"><span class="session-type">Thu <span class="day-run">Run C</span></span><span class="session-detail">25 min easy continuous</span></div>
+          <div class="session"><span class="session-type">Sat <span class="day-run">Run D</span></span><span class="session-detail">6×(2 min run / 1 min walk)<br>~18 min · very easy</span></div>
+        </div>
+        <span class="badge badge-mod">Moderate effort</span>
+      </div>
+
+      <div class="week-card">
+        <div class="week-label">Week 08 · Recovery</div>
+        <div class="week-interval">8 on · 1 off</div>
+        <div class="week-sessions">
+          <div class="session"><span class="session-type">Mon <span class="day-run">Run A</span></span><span class="session-detail">3×(8 min run / 1 min walk)<br>~27 min total</span></div>
+          <div class="session"><span class="session-type">Wed <span class="day-run">Run B</span></span><span class="session-detail">20 min easy continuous</span></div>
+          <div class="session"><span class="session-type">Fri <span class="day-run">Run C</span></span><span class="session-detail">6×(2 min run / 1 min walk)<br>~18 min · very easy</span></div>
+        </div>
+        <span class="badge badge-rest">Recovery week · ↓ volume</span>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- PHASE 3 -->
+  <div class="phase phase-3">
+    <div class="phase-header p3">
+      <div class="phase-num">03</div>
+      <div class="phase-info">
+        <div class="phase-title">Go Continuous</div>
+        <div class="phase-desc">Walk breaks disappear. Each week adds a few minutes to your longest continuous run. By Week 12 you run 5K non-stop. Pace slow enough to finish strong — this is not a race yet.</div>
+      </div>
+    </div>
+
+    <div class="weeks">
+
+      <div class="week-card">
+        <div class="week-label">Week 09</div>
+        <div class="week-interval">20 min continuous</div>
+        <div class="week-sessions">
+          <div class="session"><span class="session-type">Sun <span class="day-run">Run A</span></span><span class="session-detail">20 min continuous easy</span></div>
+          <div class="session"><span class="session-type">Tue <span class="day-run">Run B</span></span><span class="session-detail">20 min continuous easy</span></div>
+          <div class="session"><span class="session-type">Thu <span class="day-run">Run C</span></span><span class="session-detail">25 min continuous easy</span></div>
+          <div class="session"><span class="session-type">Sat <span class="day-run">Run D</span></span><span class="session-detail">6×(2 min run / 1 min walk)<br>~18 min · very easy</span></div>
+        </div>
+        <span class="badge badge-hard">No walk breaks</span>
+      </div>
+
+      <div class="week-card">
+        <div class="week-label">Week 10</div>
+        <div class="week-interval">25 min continuous</div>
+        <div class="week-sessions">
+          <div class="session"><span class="session-type">Sun <span class="day-run">Run A</span></span><span class="session-detail">25 min continuous easy</span></div>
+          <div class="session"><span class="session-type">Tue <span class="day-run">Run B</span></span><span class="session-detail">25 min continuous easy</span></div>
+          <div class="session"><span class="session-type">Thu <span class="day-run">Run C</span></span><span class="session-detail">28 min continuous easy</span></div>
+          <div class="session"><span class="session-type">Sat <span class="day-run">Run D</span></span><span class="session-detail">6×(2 min run / 1 min walk)<br>~18 min · very easy</span></div>
+        </div>
+        <span class="badge badge-hard">No walk breaks</span>
+      </div>
+
+      <div class="week-card">
+        <div class="week-label">Week 11</div>
+        <div class="week-interval">30 min continuous</div>
+        <div class="week-sessions">
+          <div class="session"><span class="session-type">Sun <span class="day-run">Run A</span></span><span class="session-detail">30 min continuous easy</span></div>
+          <div class="session"><span class="session-type">Tue <span class="day-run">Run B</span></span><span class="session-detail">28 min continuous easy</span></div>
+          <div class="session"><span class="session-type">Thu <span class="day-run">Run C</span></span><span class="session-detail">32 min continuous easy</span></div>
+          <div class="session"><span class="session-type">Sat <span class="day-run">Run D</span></span><span class="session-detail">6×(2 min run / 1 min walk)<br>~18 min · very easy</span></div>
+        </div>
+        <span class="badge badge-hard">No walk breaks</span>
+      </div>
+
+      <div class="week-card">
+        <div class="week-label">Week 12 · GOAL</div>
+        <div class="week-interval">5K NON-STOP</div>
+        <div class="week-sessions">
+          <div class="session"><span class="session-type">Mon <span class="day-run">Run A</span></span><span class="session-detail">30 min easy — keep fresh</span></div>
+          <div class="session"><span class="session-type">Wed <span class="day-run">Run B</span></span><span class="session-detail">6×(2 min run / 1 min walk)<br>~18 min · very easy</span></div>
+          <div class="session"><span class="session-type">Sat <span class="day-run">🏁 Race Day</span></span><span class="session-detail">5K — run the whole thing!</span></div>
+        </div>
+        <span class="badge badge-hard">🎉 Goal achieved</span>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- TIPS -->
+  <div class="tips-section">
+    <div class="label">// Key principles</div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">🐢</div>
+        <div class="tip-title">Slow down to speed up</div>
+        <div class="tip-body">Your easy runs should feel almost embarrassingly slow. If you can't hold a short conversation, you're going too fast.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📅</div>
+        <div class="tip-title">Rest days matter</div>
+        <div class="tip-body">Adaptation happens during recovery, not the run itself. At least one full rest day between hard efforts.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🔁</div>
+        <div class="tip-title">Repeat a week if needed</div>
+        <div class="tip-body">Struggled through a week? Repeat it before moving on. Progress is not linear and that's completely fine.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📏</div>
+        <div class="tip-title">Run by time, not distance</div>
+        <div class="tip-body">Until Phase 3 wraps up, use time as your metric. Distance will take care of itself as fitness improves.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">💧</div>
+        <div class="tip-title">Hydrate & fuel</div>
+        <div class="tip-body">Drink water before and after. For runs under 45 min you don't need gels — just be well-hydrated going in.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🦵</div>
+        <div class="tip-title">Warm up & cool down</div>
+        <div class="tip-body">5 min brisk walk before each run. Gentle stretching after, especially calves, hamstrings, and hip flexors.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+  const CHECK_SVG = `<svg viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="#0d0f0e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  // Add checkbox to every session
+  document.querySelectorAll('.session').forEach((session, i) => {
+    // Give each session a unique ID based on its week card + position
+    const card = session.closest('.week-card');
+    const weekLabel = card.querySelector('.week-label').textContent.trim().replace(/\s+/g, '-');
+    const sessionType = (session.querySelector('.day-run') || session.querySelector('.session-type')).textContent.trim().replace(/\s+/g, '-');
+    const id = `run-${weekLabel}-${sessionType}`;
+    session.dataset.id = id;
+
+    // Insert checkbox
+    const box = document.createElement('div');
+    box.className = 'session-check';
+    box.innerHTML = CHECK_SVG;
+    session.insertBefore(box, session.firstChild);
+
+    // Restore saved state
+    if (localStorage.getItem(id) === 'done') {
+      session.classList.add('done');
+    }
+
+    // Toggle on click
+    session.addEventListener('click', () => {
+      const isDone = session.classList.toggle('done');
+      localStorage.setItem(id, isDone ? 'done' : '');
+      updateCounts();
+      checkWeekComplete(card);
+    });
+  });
+
+  function checkWeekComplete(card) {
+    const sessions = card.querySelectorAll('.session');
+    const allDone = [...sessions].every(s => s.classList.contains('done'));
+    card.classList.toggle('all-done', allDone);
+  }
+
+  function updateCounts() {
+    const all = document.querySelectorAll('.session');
+    const done = document.querySelectorAll('.session.done');
+    document.getElementById('total-count').textContent = all.length;
+    document.getElementById('done-count').textContent = done.length;
+  }
+
+  // Init on load
+  document.querySelectorAll('.week-card').forEach(checkWeekComplete);
+  updateCounts();
+</script>
+</body>
+</html>
